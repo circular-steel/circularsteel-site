@@ -33,7 +33,7 @@ layout: base.njk
     <h2>Contacts</h2>
     <ul>
       {% for c in contacts %}
-      <li>{{ c.name }}{% if c.role %} &mdash; {{ c.role }}{% endif %}</li>
+      <li>{{ c.name }}{% if c.role %}, {{ c.role }}{% endif %}</li>
       {% endfor %}
     </ul>
     {% endif %}
@@ -45,9 +45,9 @@ layout: base.njk
 </section>
 
 {% if featured and gallery and gallery.length %}
-<section class="wash">
+<section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Gallery</span>More from {{ title }}</h2>
+    <h2 class="section-title">More from {{ title }}</h2>
     <div class="photo-gallery">
       {% for g in gallery %}
       <figure>
@@ -62,13 +62,13 @@ layout: base.njk
 
 {% set history = collections.events | eventsForSponsor(slug) %}
 {% if history.length %}
-<section class="wash">
+<section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Sponsorship history</span>Events supported</h2>
+    <h2 class="section-title">Events supported</h2>
     <div class="grid-3">
       {% for row in history %}
       <a class="card-link" href="{{ row.event.url }}">
-        <div class="card tier-ribbon" style="--tc1: {{ row.tier | tierColor(collections.tiers) }}; --tc2: {{ row.tier | tierColor2(collections.tiers) }};">
+        <div class="card tier-ribbon" style="--tc1: {{ row.tier | tierColor(collections.tiers) }}; --tc2: {{ row.tier | tierColor2(collections.tiers) }}; --tt: {{ row.tier | tierTextColor(collections.tiers) }};">
           <div class="ribbon"><span>{{ row.tier | displayTier }}</span></div>
           <div class="body">
             <div class="meta">{{ row.event.data.year }}</div>

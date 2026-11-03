@@ -1,0 +1,19 @@
+{#
+  One row of the event schedule: date block, title and place, summary, and
+  the actions (ticket button when the event has a CTA, plus a link to the
+  event page). Used by the homepage list and the UK / USA "next event".
+#}
+{% macro eventRow(event) %}
+<div class="sched-row">
+  <div class="sched-when"><b>{{ event.data.date | eventDay }}</b><span>{{ event.data.date | eventMonthYear }}</span></div>
+  <div>
+    <h3><a href="{{ event.url }}">{{ event.data.title }}</a></h3>
+    <div class="sched-place">{{ event.data.venue }}{% if event.data.time %} &middot; {{ event.data.time }}{% endif %}</div>
+  </div>
+  <p>{{ event.data.summary }}</p>
+  <div class="sched-actions">
+    {% if event.data.ctaUrl %}<a class="btn red" href="{{ event.data.ctaUrl }}">{{ event.data.ctaLabel or "Get your ticket" }} &rarr;</a>{% endif %}
+    <a class="link-cta" href="{{ event.url }}">Event page</a>
+  </div>
+</div>
+{% endmacro %}

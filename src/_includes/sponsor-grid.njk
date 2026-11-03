@@ -6,7 +6,7 @@
 {% macro sponsorGrid(sponsors, tiers) %}
   {% for s in sponsors %}
   <a class="card-link" href="{{ s.profile.url }}">
-    <div class="card tier-ribbon" style="--tc1: {{ s.tier | tierColor(tiers) }}; --tc2: {{ s.tier | tierColor2(tiers) }};">
+    <div class="card tier-ribbon" style="--tc1: {{ s.tier | tierColor(tiers) }}; --tc2: {{ s.tier | tierColor2(tiers) }}; --tt: {{ s.tier | tierTextColor(tiers) }};">
       <div class="ribbon"><span>{{ s.tier | displayTier }}</span></div>
       <div class="body">
         {% if s.profile.data.logo %}

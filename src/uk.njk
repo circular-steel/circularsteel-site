@@ -7,42 +7,51 @@ region: uk
 ---
 {% from "sponsor-grid.njk" import sponsorGrid %}
 {% from "logo-marquee.njk" import logoMarquee %}
-<section class="hero{% if pages.uk.heroImage %} hero-photo hero-center{% endif %}" style="{% if pages.uk.heroImage %}--hero-img: url('{{ pages.uk.heroImage }}'); --hero-pos: center;{% else %}padding-bottom:0;{% endif %}">
+{% from "event-row.njk" import eventRow %}
+{% if pages.uk.heroImage %}
+<section class="hero hero-plate" style="--hero-img: url('{{ pages.uk.heroImage }}'); --hero-pos: center;">
+  <div class="hero-img" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="plate">
+      {% include "ring.njk" %}
+      <h1>{{ pages.uk.heroTitle }}</h1>
+      <p class="lede">{{ pages.uk.heroLede }}</p>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="hero" style="padding-bottom:0;">
   <div class="wrap">
     <h1>{{ pages.uk.heroTitle }}</h1>
     <p class="lede">{{ pages.uk.heroLede }}</p>
   </div>
 </section>
+{% endif %}
 
 {% set ukUpcoming = collections.events | byRegion("uk") | firstUpcoming %}
 {% if ukUpcoming %}
 <section>
-  <div class="wrap" style="text-align:center;">
-    <div class="card dark" style="display:inline-block; text-align:left; max-width:520px;">
-      <div class="meta">Next event</div>
-      <h3>{{ ukUpcoming.data.title }}</h3>
-      <p>{{ ukUpcoming.data.date | eventDate }}{% if ukUpcoming.data.time %}, {{ ukUpcoming.data.time }}{% endif %} &middot; {{ ukUpcoming.data.venue }}. {{ ukUpcoming.data.summary }}</p>
-      <p style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="btn on-dark solid-white" href="/contact/">Get in touch</a>
-        <a class="btn on-dark" href="{{ ukUpcoming.url }}">View event page</a>
-      </p>
+  <div class="wrap">
+    <h2 class="section-title">Next event</h2>
+    <div class="sched">
+      {{ eventRow(ukUpcoming) }}
     </div>
   </div>
 </section>
 {% endif %}
 
-<section class="wash">
+<section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Focus</span>Where strategy meets delivery</h2>
+    <h2 class="section-title">Where strategy meets delivery</h2>
     <div class="focus-block">
       <p class="prose" style="margin-bottom:20px;">{{ pages.uk.focusIntro }}</p>
-      <div class="grid-3">
-        <div class="card"><p>Real project case studies</p></div>
-        <div class="card"><p>Deconstruction, testing and certification</p></div>
-        <div class="card"><p>Supply chain readiness</p></div>
-        <div class="card"><p>Commercials and risk</p></div>
-        <div class="card"><p>Standards, policy and planning drivers</p></div>
-      </div>
+      <ul class="rule-list">
+        <li>Real project case studies</li>
+        <li>Deconstruction, testing and certification</li>
+        <li>Supply chain readiness</li>
+        <li>Commercials and risk</li>
+        <li>Standards, policy and planning drivers</li>
+      </ul>
       <p class="prose" style="margin-top:28px;"><strong>Who attends.</strong> {{ pages.uk.whoAttends }}</p>
     </div>
   </div>
@@ -52,7 +61,7 @@ region: uk
 {% if ukPartners.length %}
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Backed by</span>Our Sponsors</h2>
+    <h2 class="section-title">Our Sponsors</h2>
     <div class="grid-3">
       {{ sponsorGrid(ukPartners, collections.tiers) }}
     </div>
@@ -63,7 +72,7 @@ region: uk
 {% set ukEvents = collections.events | byRegion("uk") | excludeUpcoming %}
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Most recent</span>Previous UK events</h2>
+    <h2 class="section-title">Previous UK events</h2>
     <div class="grid-2">
       {% for event in ukEvents %}
         {% if loop.index0 < 2 %}
@@ -84,9 +93,9 @@ region: uk
 </section>
 
 {% if ukEvents.length > 2 %}
-<section class="wash">
+<section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Archive</span>Earlier UK events</h2>
+    <h2 class="section-title">Earlier UK events</h2>
     <div class="archive-list">
       {% for event in ukEvents %}
         {% if loop.index0 >= 2 %}
@@ -105,10 +114,8 @@ region: uk
 {% set ukLogoSponsors = collections.sponsors | sponsorsForRegion(collections.events, "uk") %}
 {% if ukLogoSponsors.length %}
 <section>
-  <div class="wrap" style="text-align:center;">
-    <h2 class="section-title" style="text-align:center;">
-      <span class="kicker">Community</span>
-      Sponsors across the UK supply chain
+  <div class="wrap">
+    <h2 class="section-title">Sponsors across the UK supply chain
     </h2>
     {{ logoMarquee(ukLogoSponsors) }}
   </div>

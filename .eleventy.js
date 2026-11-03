@@ -89,6 +89,42 @@ module.exports = function (eleventyConfig) {
     (events || []).find((e) => e.data.status === "upcoming") || null
   );
 
+  // All upcoming events, soonest first - drives the homepage schedule.
+  eleventyConfig.addFilter("upcomingEvents", (events) =>
+    (events || [])
+      .filter((e) => e.data.status === "upcoming")
+      .sort((a, b) => new Date(a.data.date) - new Date(b.data.date))
+  );
+
+  // White or ink, whichever reads better on the first stop of a tier's
+  // gradient (the ribbon label sits over that end).
+  eleventyConfig.addFilter("tierTextColor", (tierName, tiersList) => {
+    const tier = findTier(tiersList, tierName);
+    const hex = ((tier && tier.data.color) || "#5a6a85").replace("#", "");
+    const lin = (i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    const lum = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
+    // Pick whichever of white / ink gives the higher contrast ratio.
+    const inkLum = 0.011; // #0d1b33
+    const onInk = (lum + 0.05) / (inkLum + 0.05);
+    const onWhite = 1.05 / (lum + 0.05);
+    return onInk > onWhite ? "#0d1b33" : "#ffffff";
+  });
+
+  // Short badge for the downloads register: PDF, DOC, or LINK for anything
+  // that isn't a recognisable file.
+  eleventyConfig.addFilter("fileType", (url) => {
+    const m = /\.([a-z0-9]{2,4})(?:[?#].*)?$/i.exec(url || "");
+    const ext = m ? m[1].toLowerCase() : "";
+    if (ext === "pdf") return "PDF";
+    if (["doc", "docx"].includes(ext)) return "DOC";
+    if (["xls", "xlsx"].includes(ext)) return "XLS";
+    if (["ppt", "pptx"].includes(ext)) return "PPT";
+    return "LINK";
+  });
+
   // Sponsors (with a logo) who've appeared on at least one event in the
   // given region - for the region-scoped logo marquee on /uk/ and /usa/.
   eleventyConfig.addFilter("sponsorsForRegion", (sponsors, events, region) => {
@@ -126,6 +162,16 @@ module.exports = function (eleventyConfig) {
     if (!(value instanceof Date)) return value;
     if (isNaN(value)) return "";
     return value.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  });
+
+  // The two halves of the schedule's date block: "23" and "Jun 2027".
+  eleventyConfig.addFilter("eventDay", (value) => {
+    if (!(value instanceof Date) || isNaN(value)) return "";
+    return String(value.getUTCDate());
+  });
+  eleventyConfig.addFilter("eventMonthYear", (value) => {
+    if (!(value instanceof Date) || isNaN(value)) return "";
+    return value.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
   });
 
   eleventyConfig.addFilter("withLogo", (sponsors) =>

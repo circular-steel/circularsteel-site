@@ -5,6 +5,7 @@ description: Circular Steel is the leading industry platform dedicated to advanc
 ---
 {% from "sponsor-grid.njk" import sponsorGrid %}
 {% from "logo-marquee.njk" import logoMarquee %}
+{% from "event-row.njk" import eventRow %}
 <div class="hero hero-photo">
   <div class="wrap">
     <div class="hero-grid">
@@ -40,24 +41,20 @@ description: Circular Steel is the leading industry platform dedicated to advanc
   </div>
 </section>
 
-<section class="dark">
+<section>
   <div class="wrap">
-    <div class="grid-4">
-      <div class="stat">
-        <div class="number">{{ collections.events.length }}</div>
-        <div class="label">Events held since 2022</div>
+    <div class="ledger">
+      <div>
+        <span class="number">{{ (collections.events | excludeUpcoming).length }}</span>
+        <span class="label">events held since 2022</span>
       </div>
-      <div class="stat">
-        <div class="number">125+</div>
-        <div class="label">At our biggest UK event yet, 2026</div>
+      <div>
+        <span class="number">125+</span>
+        <span class="label">people at the 2026 UK event, our biggest yet</span>
       </div>
-      <div class="stat">
-        <div class="number">{{ collections.sponsors.length }}</div>
-        <div class="label">Sponsor organisations in the community</div>
-      </div>
-      <div class="stat">
-        <div class="number">UK &amp; USA</div>
-        <div class="label">And growing</div>
+      <div>
+        <span class="number">{{ collections.sponsors.length }}</span>
+        <span class="label">sponsor organisations in the community</span>
       </div>
     </div>
   </div>
@@ -65,9 +62,9 @@ description: Circular Steel is the leading industry platform dedicated to advanc
 
 {% set globalPartners = programmePartners.global | resolveSponsors(collections.sponsors, collections.tiers) %}
 {% if globalPartners.length %}
-<section class="wash">
+<section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Backed by</span>Our Sponsors</h2>
+    <h2 class="section-title">Our Sponsors</h2>
     <div class="grid-3">
       {{ sponsorGrid(globalPartners, collections.tiers) }}
     </div>
@@ -77,33 +74,27 @@ description: Circular Steel is the leading industry platform dedicated to advanc
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">What's next</span>Future events</h2>
-    <div class="grid-2">
-      <div class="card">
-        <div class="meta">UK &middot; 23 June 2027</div>
-        <h3>Circular Steel UK 2027</h3>
-        <p>London. More info coming soon &mdash; if you want to be involved, get in touch.</p>
-      </div>
-      <div class="card">
-        <div class="meta">USA &middot; 13 April 2027</div>
-        <h3>Circular Steel USA 2027</h3>
-        <p>Denver, CO. More info coming soon &mdash; if you want to be involved, get in touch.</p>
-      </div>
+    <h2 class="section-title">Future events</h2>
+    <div class="sched">
+      {% for event in collections.events | upcomingEvents %}
+      {{ eventRow(event) }}
+      {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="wash">
+<section>
   <div class="wrap">
     <div class="split">
       <div>
-        <h2 class="section-title"><span class="kicker">Why it matters</span>{{ pages.home.whyMattersHeading }}</h2>
-        <p style="color:var(--muted); font-size:16px;">{{ pages.home.whyMattersBody1 }}</p>
-        <p style="color:var(--muted); font-size:16px;"><strong style="color:var(--ink);">A platform built around action.</strong> {{ pages.home.whyMattersBody2 }}</p>
+        <h2 class="section-title">{{ pages.home.whyMattersHeading }}</h2>
+        <p>{{ pages.home.whyMattersBody1 }}</p>
+        <p>A platform built around action. {{ pages.home.whyMattersBody2 }}</p>
       </div>
-      <div class="split-media media-frame">
-        <img src="/images/gallery/2024-stage.jpg" alt="Circular Steel UK 2024 &mdash; keynote session">
-      </div>
+      <figure class="split-media fig">
+        <img src="/images/gallery/2024-stage.jpg" alt="Keynote session at Circular Steel UK 2024">
+        <figcaption><span>Keynote session, Circular Steel UK 2024</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -112,24 +103,25 @@ description: Circular Steel is the leading industry platform dedicated to advanc
   <div class="wrap">
     <div class="split reverse">
       <div>
-        <h2 class="section-title"><span class="kicker">Two series</span>UK &amp; USA</h2>
-        <p style="color:var(--muted); font-size:16px; margin-bottom:10px;">{{ pages.home.twoSeriesUkText }}</p>
-        <p style="color:var(--muted); font-size:16px;">{{ pages.home.twoSeriesUsaText }}</p>
+        <h2 class="section-title">UK &amp; USA</h2>
+        <p>{{ pages.home.twoSeriesUkText }}</p>
+        <p>{{ pages.home.twoSeriesUsaText }}</p>
         <div class="btn-row" style="justify-content:flex-start;">
           <a class="btn" href="/uk/">Visit Circular Steel UK</a>
           <a class="btn" href="/usa/">Visit Circular Steel USA</a>
         </div>
       </div>
-      <div class="split-media media-frame">
-        <img src="/images/gallery/2025-usa-workshop.jpg" alt="Circular Steel USA 2025 &mdash; workshop session">
-      </div>
+      <figure class="split-media fig">
+        <img src="/images/gallery/2025-usa-workshop.jpg" alt="Workshop session at Circular Steel USA 2025">
+        <figcaption><span>Workshop session, Circular Steel USA 2025</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="wash">
+<section>
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Six years running</span>Moments from past events</h2>
+    <h2 class="section-title">Moments from past events</h2>
     <div class="gallery">
       <a class="g-a" href="/uk/2026/"><img src="/images/gallery/2026-uk-speaker.jpg" alt="Circular Steel UK 2026"></a>
       <a href="/uk/2024/"><img src="/images/gallery/2024-stage.jpg" alt="Circular Steel UK 2024"></a>
@@ -144,11 +136,8 @@ description: Circular Steel is the leading industry platform dedicated to advanc
 {% set logoSponsors = collections.sponsors | withLogo %}
 {% if logoSponsors.length %}
 <section>
-  <div class="wrap" style="text-align:center;">
-    <h2 class="section-title" style="text-align:center;">
-      <span class="kicker">Community</span>
-      Sponsors across the steel supply chain
-    </h2>
+  <div class="wrap">
+    <h2 class="section-title">Sponsors across the steel supply chain</h2>
     {{ logoMarquee(logoSponsors) }}
   </div>
 </section>
@@ -158,7 +147,7 @@ description: Circular Steel is the leading industry platform dedicated to advanc
 {% if playbookPartners.length %}
 <section class="dark" style="background: var(--navy-deep);">
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">Also from us</span>Reuse Playbook</h2>
+    <h2 class="section-title">Reuse Playbook</h2>
     <p style="color:rgba(255,255,255,0.82); font-size:16px; margin-bottom:24px; max-width:70ch;">Our practical guide to specifying and delivering reused steel, backed by its own sponsors. Reuse Playbook has a home of its own at <a href="https://reuseplaybook.com" target="_blank" rel="noopener" style="color:#fff;">reuseplaybook.com</a>.</p>
     <div class="grid-3">
       {{ sponsorGrid(playbookPartners, collections.tiers) }}
@@ -169,7 +158,7 @@ description: Circular Steel is the leading industry platform dedicated to advanc
 
 <section class="dark" style="border-top: 1px solid rgba(255,255,255,0.12);">
   <div class="wrap">
-    <h2 class="section-title"><span class="kicker">The newsletter</span>Latest from Circular Steel on Substack</h2>
+    <h2 class="section-title">Latest from Circular Steel on Substack</h2>
     {% if substackPosts.length %}
     <div class="grid-3 tiles-sm">
       {% for post in substackPosts %}
