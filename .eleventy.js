@@ -157,11 +157,14 @@ module.exports = function (eleventyConfig) {
   // filter ever sees it - left alone, Nunjucks prints that via its raw
   // toString() ("Wed Jun 23 2027 01:00:00 GMT+0100..."). Only reformat
   // when it's actually a Date; any free-text string passes through as-is.
-  eleventyConfig.addFilter("eventDate", (value) => {
+  // Optional second argument is the event's region: USA events print the
+  // date the US way ("April 13, 2027"), everything else day-first.
+  eleventyConfig.addFilter("eventDate", (value, region) => {
     if (!value) return "";
     if (!(value instanceof Date)) return value;
     if (isNaN(value)) return "";
-    return value.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const locale = region === "usa" ? "en-US" : "en-GB";
+    return value.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   });
 
   // The two halves of the schedule's date block: "23" and "Jun 2027".

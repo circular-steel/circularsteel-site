@@ -744,6 +744,11 @@
   .prose > * { max-width: 720px; }
   .prose h2 { color: var(--navy); font-size: 26px; font-weight: 600; margin-top: 36px; }
   .prose p, .prose li { color: var(--ink); font-size: 18px; line-height: 1.6; }
+  .prose li { font-family: var(--body-font); }
+  /* Lists inside text columns use the same ruled rows as .rule-list. */
+  .prose ul { list-style: none; margin: 22px 0; padding: 0; border-top: 1px solid var(--ink); }
+  .prose ul li { position: relative; padding: 13px 0 13px 24px; border-bottom: 1px solid var(--line); }
+  .prose ul li::before { content: ""; position: absolute; left: 0; top: 22px; width: 9px; height: 9px; background: var(--navy); }
 
   /* A "focus" section (intro paragraph, list, closing paragraph) shares
      one moderate measure so the text and the list line up. */
