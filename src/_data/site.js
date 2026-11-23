@@ -8,10 +8,10 @@ module.exports = {
     { label: "Home", url: "/" },
     { label: "UK", url: "/uk/" },
     { label: "USA", url: "/usa/" },
-    { label: "Playbook", url: "https://www.reuseplaybook.com", external: true },
-    { label: "ReuseOne", url: "https://reuseone.com", external: true },
     { label: "About", url: "/about/" },
     { label: "Resources", url: "/resources/" },
+    { label: "ReuseOne", url: "https://reuseone.com", external: true },
+    { label: "Playbook", url: "https://www.reuseplaybook.com", external: true },
     { label: "Contact", url: "/contact/" },
   ],
 };
